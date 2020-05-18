@@ -495,7 +495,7 @@ All the rankers described in the docs, except the last two:
 That is optional value, it present in query only of ranker is `SPH_RANK_EXPR`(=8) or `SPH_RANK_EXPORT`(=9). In first case the string contains ranking formula, as described in `Available build-in rankers` of `Searching` - `Search result ranking` section.
 
 ###### 7. int sort
-That is sorting mode according to `Searching` - `Sording modes` of the docs. Concrete numeric values for the modes are:
+That is sorting mode according to [sorting modes](Sorting-modes). Concrete numeric values for the modes are:
 ```text
 SPH_SORT_RELEVANCE = 0
 SPH_SORT_ATTR_DESC = 1
