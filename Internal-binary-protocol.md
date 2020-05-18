@@ -492,7 +492,7 @@ All the rankers described in the docs, except the last two:
 `SPH_RANK_PLUGIN` uses ranking by UDF plugin, it need the details as UDF plugin name and options. These fields provided only in master-agent extension v.14, so using of that kind of ranking assumes setting of >=14 `master_version` in the header, and so implies using `agent` flavour of the command.
 
 ###### 6. string ranker_expression
-That is optional value, it present in query only of ranker is `SPH_RANK_EXPR`(=8) or `SPH_RANK_EXPORT`(=9). In first case the string contains ranking formula, as described in `Available build-in rankers` of `Searching` - `Search result ranking` section.
+That is optional value, it present in query only of ranker is `SPH_RANK_EXPR`(=8) or `SPH_RANK_EXPORT`(=9). In first case the string contains ranking formula, as described in [Available build-in rankers](Ranking-overview#available-built-in-rankers) section.
 
 ###### 7. int sort
 That is sorting mode according to [sorting modes](Sorting-modes). Concrete numeric values for the modes are:
