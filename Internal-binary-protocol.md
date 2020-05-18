@@ -973,7 +973,7 @@ Each attribute has own format according to it's type defined in schema.
 
 `SPH_ATTR_STRING` is send as `string`, may be with json mark at the end; see the note below.
 
-`SPH_ATTR_FACTORS`, `SPH_ATTR_FACTORS_JSON` are send as `array of octets` representing value as [packed factor's](#packet_factors) blob, which described in separate section.
+`SPH_ATTR_FACTORS`, `SPH_ATTR_FACTORS_JSON` are send as `array of octets` representing value as [packed factor's](#packed-factors) blob, which described in separate section.
 
 `SPH_ATTR_JSON_FIELD` is send as:
 ```text
