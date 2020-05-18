@@ -15,10 +15,10 @@ There are the following matching modes available:
 -  `SPH_MATCH_PHRASE`, matches query as a phrase, requiring perfect
    match;
 
--  `SPH_MATCH_BOOLEAN`, matches query as a boolean expression (see :ref:`boolean_query_syntax`);
+-  `SPH_MATCH_BOOLEAN`, matches query as a boolean expression (see `boolean_query_syntax`);
 
 -  `SPH_MATCH_EXTENDED`, matches query as an expression in Manticore
-   internal query language (see :ref:`extended_query_syntax`);
+   internal query language (see `extended_query_syntax`);
 
 -  `SPH_MATCH_EXTENDED2`, an alias for `SPH_MATCH_EXTENDED` (default
    mode);
