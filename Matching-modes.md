@@ -8,27 +8,27 @@ to SPH_MATCH_ALL but that is for compatibility reasons only.
 
 There are the following matching modes available:
 
--  SPH_MATCH_ALL, matches all query words;
+-  `SPH_MATCH_ALL`, matches all query words;
 
--  SPH_MATCH_ANY, matches any of the query words;
+-  `SPH_MATCH_ANY`, matches any of the query words;
 
--  SPH_MATCH_PHRASE, matches query as a phrase, requiring perfect
+-  `SPH_MATCH_PHRASE`, matches query as a phrase, requiring perfect
    match;
 
--  SPH_MATCH_BOOLEAN, matches query as a boolean expression (see :ref:`boolean_query_syntax`);
+-  `SPH_MATCH_BOOLEAN`, matches query as a boolean expression (see :ref:`boolean_query_syntax`);
 
--  SPH_MATCH_EXTENDED, matches query as an expression in Manticore
+-  `SPH_MATCH_EXTENDED`, matches query as an expression in Manticore
    internal query language (see :ref:`extended_query_syntax`);
 
--  SPH_MATCH_EXTENDED2, an alias for SPH_MATCH_EXTENDED (default
+-  `SPH_MATCH_EXTENDED2`, an alias for `SPH_MATCH_EXTENDED` (default
    mode);
 
--  SPH_MATCH_FULLSCAN, matches query, forcibly using the “full scan”
+-  `SPH_MATCH_FULLSCAN`, matches query, forcibly using the “full scan”
    mode as below. NB, any query terms will be ignored, such that
    filters, filter-ranges and grouping will still be applied, but no
    text-matching.
 
-The SPH_MATCH_FULLSCAN mode will be automatically activated in place
+The `SPH_MATCH_FULLSCAN` mode will be automatically activated in place
 of the specified matching mode when the query string is empty
 (ie. its length is zero).
 
