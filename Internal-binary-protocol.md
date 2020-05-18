@@ -1,4 +1,3 @@
-# Internal binary protocol
 Internal protocol is the one which used by old-fashion sphinx clients, and it is implemented with different kinds of language APIs as php-api, python-api, c-api and so on.
 
 From the beginning internal proto was never documented; instead developers provided ready-to-use libraries which implemented the proto and gave access to manticore's functionality. That `API reference` mainly expressed in PHP terms is still available in documentation. However supporting ready implementations finally was considered as not so easy, so that implementing of new commands and flavours of the proto was frozen, and customers was recommended to use 'sphinxql' proto instead, leaving internal proto solely for communication between 'master' and 'agents' hosts in distributed indexes. That is exact text you may found in the header of any native API libraries provided by Manticore Software:
@@ -372,7 +371,7 @@ Legal values for `master_version` are:
  Below are descriptions of concrete fields of search queries with variants and versions.
  
 ###### array of queries
-Search queries may be batched together. I.e. you may send not only one, but _several_ searches in one packet, and then expect the same number of answers in response. That is not only helps to avoid extra network traffic, but also assumes different internal optimizations. Most prominent is common sub-trees optimization. That is when you have one select-list which produces a num of matches, and then different set of group-by/order-by clauses, which produces different numbers for faceted search from this set of matches. Such set of queries may be obviously optimized by calculating matches only once, and then filtering/ordering them differently. And that is exactly achieved by packing multiple similar queries into one batch command. As usual, at the beginning of array it is quantity of the objects inside, in case of queries it just tells how many queries follow in the batch. That is mandadoty (but for only one query it is, obviously, 1).
+Search queries may be batched together. I.e. you may send not only one, but _several_ searches in one packet, and then expect the same number of answers in response. That is not only helps to avoid extra network traffic, but also assumes different internal optimizations. Most prominent is common sub-trees optimization. That is when you have one select-list which produces a num of matches, and then different set of group-by/order-by clauses, which produces different numbers for faceted search from this set of matches. Such set of queries may be obviously optimized by calculating matches only once, and then filtering/ordering them differently. And that is exactly achieved by packing multiple similar queries into one batch command. As usual, at the beginning of array it is quantity of the objects inside, in case of queries it just tells how many queries follow in the batch. That is mandatory (but for only one query it is, obviously, 1).
 
 ###### Search query
 Search query is a complex structure containing different fields. They follow one-by-one, octet-aligned, and they are:
@@ -471,7 +470,7 @@ SPH_MATCH_EXTENDED2 = 6
 ```
 
 ###### 5. int ranker
-That is ranking mode, described in `Searching` - `Search results ranking`. Actual numeric values are:
+That is ranking mode, described in [aaa](Ranking-overview#Legacy-matching-modes-rankers)`Searching` - `Search results ranking`. Actual numeric values are:
 ```text
 SPH_RANK_PROXIMITY_BM25 = 0, // default
 SPH_RANK_BM25 = 1
