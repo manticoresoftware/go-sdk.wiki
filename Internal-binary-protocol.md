@@ -458,7 +458,7 @@ Define pagination of resultset; `limit` shows amount of matches to return, `offs
 Internally it is also implicitly invoked when hidden key 'divide_remote_ranges' is in game.
 
 ###### 4. int mode
-That is matching mode, described in `Searching` - `Matching modes`. Actual numeric values are:
+That is matching mode, described in [legacy matching modes rankers](Ranking-overview#legacy-matching-modes-rankers). Actual numeric values are:
 ```text
 SPH_MATCH_ALL = 0
 SPH_MATCH_ANY = 1
@@ -470,7 +470,7 @@ SPH_MATCH_EXTENDED2 = 6
 ```
 
 ###### 5. int ranker
-That is ranking mode, described in [aaa](Ranking-overview#Legacy-matching-modes-rankers)`Searching` - `Search results ranking`. Actual numeric values are:
+That is ranking mode, described in [available built-in rankers](Ranking-overview#Available-built-in-rankers). Actual numeric values are:
 ```text
 SPH_RANK_PROXIMITY_BM25 = 0, // default
 SPH_RANK_BM25 = 1
