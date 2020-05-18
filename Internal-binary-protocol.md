@@ -1854,7 +1854,7 @@ struct qpos {
 DWORD fields
 int fields_tf[fields]
 ```
-Read `Searching` - `Search results ranking` section to learn about factors.
+Read [overview](Ranking-overview#quick-summary-of-the-ranking-factors) to learn about factors.
 
 ### Sphinxql dumps
 Disclaimer: Sphinxql dumps is not part of binary API protocol, it is just internal structure that sometimes may come in blob from daemon. So, from viewpoint of binary API protocol, sphinxql dumps is just a blob, or `array of bytes`, and it is send over network as is, without any conversion like byte order adjusting and etc. So, one side sends `array of bytes`, another receives it - and area of communication protocol is finished at this point; next you need to parse or interpret that blob some way.
