@@ -1599,13 +1599,13 @@ Reply to `CLUSTER_SYNCED` has payload of single `byte` value (1).
 
 
 ##### SEARCHD_COMMAND_GETFIELD command payload version 1.0
-GetField is internal command used to retrieve stored fields on final stage of a query. Stored fields are just 'a storage', they are invented to store texts which are indexed. That storage may be organized slow or resource-consuming way and is not assume fast access by an index for any computations. So, if you want to retrieve stored column with your query, picking actual stored values will be postponed to the very end of query execution, until the moment where just few final matches prepared to be returned as final result. That is: if you have thousand matches to process (sort some way, filter, calculate expressions over them) - you don't need all thousand of stored fields to be retrieved at this moment. But when everything is done, and you're going to return, say, 10 matches from that thousand - at this moment you may retrieve 10 stored fields for exactly that subset of matches, so that 'heaviness' of the way they stored will mot affect overall resource/time consumption too much.
+GetField is internal command used to retrieve stored fields on final stage of a query. Stored fields are just 'a storage', they are invented to store texts which are indexed. That storage may be organized slow or resource-consuming way and is not assume fast access by an index for any computations. So, if you want to retrieve stored column with your query, picking actual stored values will be postponed to the very end of query execution, until the moment where just few final matches prepared to be returned as final result. That is: if you have thousand matches to process (sort some way, filter, calculate expressions over them) - you don't need all thousand of stored fields to be retrieved at this moment. But when everything is done, and you're going to return, say, 10 matches from that thousand - at this moment you may retrieve 10 stored fields for exactly that subset of matches, so that 'heaviness' of the way they stored will not affect overall resource/time consumption too much.
 
 GETFIELD command payload contains following data:
 ```text
 string indexes
 array of strings fieldnames
-array of int64_t docids
+array of int64 docids
 ```
 
 `indexes` is string with list of the indexes from which we want to fetch stored fields. Rules for naming and enumerating indexes here are the same as for `SEARCHD_COMMAND_SEARCH` command, except that for updates you can't use wildchar.
@@ -1617,7 +1617,7 @@ array of int64_t docids
 ##### SEARCHD_COMMAND_GETFIELD response payload version 1.0
 Response of GETFIELD consists from three vectors:
 ```text
-array of int64_t docids
+array of int64 docids
 array of locators fieldlocators
 array of octets // result
 ```
