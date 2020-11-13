@@ -295,6 +295,7 @@ SEARCHD_COMMAND_UVAR		= 11 // version 1.0 (0x100)
 SEARCHD_COMMAND_JSON		= 16 // version 1.0 (0x100)
 SEARCHD_COMMAND_CALLPQ 		= 17 // version 1.0 (0x100)
 SEARCHD_COMMAND_CLUSTERPQ	= 18 // version 1.0 (0x100)
+SEARCHD_COMMAND_GETFIELD	= 19 // version 1.0 (0x100)
 ```
 
 #### Not exposed commands
@@ -1157,7 +1158,7 @@ attr_descriptors[num_of_attrs] // schema
 array of update // new values to assign
 ```
 
-`indexes` contains names of indexes to update. It may be one or several indexes, including distributed. In latest case updates will be applied to all local and remote agents (with very same API command being sent by head master to daemons). Rules for naming and enumerating indexes here are the same s for `SEARCHD_COMMAND_SEARCH` command, except that for updates you can't use wildchar.
+`indexes` contains names of indexes to update. It may be one or several indexes, including distributed. In latest case updates will be applied to all local and remote agents (with very same API command being sent by head master to daemons). Rules for naming and enumerating indexes here are the same as for `SEARCHD_COMMAND_SEARCH` command, except that for updates you can't use wildchar.
 
 `num_of_attrs` contains, namely, number of attributes you want to update. And it is also quantity of `attr_descriptors` described below.
 
@@ -1595,6 +1596,43 @@ array of strings // names of indexes
 ```
 
 Reply to `CLUSTER_SYNCED` has payload of single `byte` value (1).
+
+
+##### SEARCHD_COMMAND_GETFIELD command payload version 1.0
+GetField is internal command used to retrieve stored fields on final stage of a query. Stored fields are just 'a storage', they are invented to store texts which are indexed. That storage may be organized slow or resource-consuming way and is not assume fast access by an index for any computations. So, if you want to retrieve stored column with your query, picking actual stored values will be postponed to the very end of query execution, until the moment where just few final matches prepared to be returned as final result. That is: if you have thousand matches to process (sort some way, filter, calculate expressions over them) - you don't need all thousand of stored fields to be retrieved at this moment. But when everything is done, and you're going to return, say, 10 matches from that thousand - at this moment you may retrieve 10 stored fields for exactly that subset of matches, so that 'heaviness' of the way they stored will mot affect overall resource/time consumption too much.
+
+GETFIELD command payload contains following data:
+```text
+string indexes
+array of strings fieldnames
+array of int64_t docids
+```
+
+`indexes` is string with list of the indexes from which we want to fetch stored fields. Rules for naming and enumerating indexes here are the same as for `SEARCHD_COMMAND_SEARCH` command, except that for updates you can't use wildchar.
+
+`fieldnames` is strings with names of stored fields (columns).
+
+`docids` is list of the documents for which we want to fetch fields.
+
+##### SEARCHD_COMMAND_GETFIELD response payload version 1.0
+Response of GETFIELD consists from three vectors:
+```text
+array of int64_t docids
+array of locators fieldlocators
+array of octets // result
+```
+
+`docids` is just list of document ids for which data is provided. Note that it is not necessary the same set docids as you've provided in the command GETFIELDS, but may be subset of them (if not all stored fields was retrieved), and also they may be not in the same order as were in the list in the command payload.
+
+`fieldlocators` is array of structures, pointing to bytes in result, each of them has two fields:
+```text
+DWORD offset
+DWORD length
+```
+
+Locators are just a plain vector, without any borders between fields of different documents. If you requested 3 stored fields for 5 documents, locators will be just 15 (i.e. 3*5) structs.
+
+Result is just raw set of bytes containing stored fields. By iteration over locators and taking chunks from result blob with known offset and length you can take whole set of stored fields.
 
 ## Appendix. Another formats and algorithms
 Here is small reference description on formats and approaches, mentioned in the doc.
