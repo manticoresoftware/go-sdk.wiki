@@ -858,6 +858,30 @@ Values of 'disabled' and 'enabled' are set when option 'expand_keywords' of the 
 Value 'morth_none' is in game when option 'morphology' is set to 'none'.
 Default value means, that actual behaviour will be ruled by index-side setting from config.
 
+`master_version>=17` add this field:
+```text
+array of index hints
+```
+
+'index hint' is pair of values:
+```text
+	DWORD eHint
+	string sId
+```
+
+where `eHint` is one of:
+
+```text
+INDEX_HINT_USE = 0
+INDEX_HINT_FORCE = 1
+INDEX_HINT_IGNORE = 2
+```
+
+and `sId` is name of a column.
+
+Right now hints are not yet used; however they're parsed from sphinxql clauses as `select id from test where id>0 ignore index(id)`.
+Here is one hint `INDEX_HINT_IGNORE` with sIndex `id`. In future these hints will be used to manage secondary indexes over attributes for tuning query execution.
+
 This value is the very last of `SEARCHD_COMMAND_SEARCH` command payload.
 
 ##### SEARCHD_COMMAND_SEARCH response payload version 1.33
@@ -925,14 +949,15 @@ SPH_ATTR_FLOAT = 5			///< floating point number (IEEE 32-bit)
 SPH_ATTR_BIGINT = 6			///< signed 64-bit integer
 SPH_ATTR_STRING = 7			///< string (binary; in-memory)
 SPH_ATTR_POLY2D = 9			///< vector of floats, 2D polygon (see POLY2D)
-SPH_ATTR_TOKENCOUNT	= 11			///< field token count, 32-bit integer
+SPH_ATTR_TOKENCOUNT	= 11		///< field token count, 32-bit integer
 SPH_ATTR_JSON = 12			///< JSON subset; converted, packed, and stored as string
 SPH_ATTR_UINT32SET = 0x40000001UL	///< MVA, set of unsigned 32-bit integers
 SPH_ATTR_INT64SET = 0x40000002UL	///< MVA, set of signed 64-bit integers
 SPH_ATTR_MAPARG = 1000
 SPH_ATTR_FACTORS = 1001			///< packed search factors (binary, in-memory, pooled)
-SPH_ATTR_JSON_FIELD	= 1002			///< points to particular field in JSON column subset
-SPH_ATTR_FACTORS_JSON = 1003	
+SPH_ATTR_JSON_FIELD	= 1002		///< points to particular field in JSON column subset
+SPH_ATTR_FACTORS_JSON = 1003
+SPH_ATTR_STORED_FIELD = 1008		///< string (binary; in-memory) which is stored field, since master-agent extension v. 18.
 ```
 
 Note that for `master_version<4` all columns of `SPH_ATTR_JSON_FIELD` will be rendered to strings and returned as `SPH_ATTR_STRING`.
@@ -980,6 +1005,9 @@ Each attribute has own format according to it's type defined in schema.
 byte Bson_type
 array of octets // BSON of value
 ```
+
+`SPH_ATTR_STORED_FIELD` is the same as `SPH_ATTR_STRING`. This type represents that this string is not the attribute (and so, may *NOT* be used in any expressions/filters), but just content of a stored field.
+
 The rest of the attributes may be represented and send as single `DWORD` value.
 
 NOTE: for `SPH_ATTR_STRING` daemon gives textual strings (not null-terminated). However sometimes it is literally json, and may be processed accordingly. Say, if you expose the string somewhere as value of json attribute, you may either escape it according to the rules of json escaping, or may put it directly, if it is json. Such dual string may be returned, for example, if you display the list of percolate index stored queries, and they may be either ql query, stored from sphinxql 'insert' routine, either json query, stored from REST API. To mark such values, instead of the `string`, daemon actually sends `array of bytes`, where last 2 bytes is sequence of `0x00 0x00` for true json, or `0x00 0x01` for true string. So, processing received `string` you must first check pre-last byte, and if it is zero, consider the actual string's length is less to 2 bytes then number of bytes came from the daemon. Then check the last byte, and if it is 0, this is json; if it is 1, it is simple plain text string. If pre-last byte is non-zero, consider whole attribute as plain text string.
@@ -987,7 +1015,7 @@ NOTE: for `SPH_ATTR_STRING` daemon gives textual strings (not null-terminated). 
 ###### 3. Global properties
 They are:
 ```text
-int total // total num of matches tranceived
+int total // total num of matches transferred
 int total_found // total found num of matches
 int query_time // query time in milliseconds
 ```
