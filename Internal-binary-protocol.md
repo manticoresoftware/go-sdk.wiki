@@ -863,7 +863,7 @@ Default value means, that actual behaviour will be ruled by index-side setting f
 array of index hints
 ```
 
-'index hint' is pair of values:
+`index hint` is pair of values:
 ```text
 	DWORD eHint
 	string sId
