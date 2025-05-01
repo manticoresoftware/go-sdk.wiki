@@ -1262,7 +1262,7 @@ Persist command is the only one which has no payload, and also it doesn't send a
 ##### SEARCHD_COMMAND_STATUS command payload version 1.1
 Status returns you status of the daemon. As payload you have to send single `DWORD global_status` which will be interpreted as boolean (0=false, !0=true), which indicates whether you want to get global daemon status (true), or meta of last query (false). 
 
-Apart direct call by API, this command is also invoked when you invoke console 'searchd' with '--status' param. In that case daemon will parse the config, then locate the instance of running daemon from it (by reading `pid_file` param), and send this very command to the found instance with `global_status` set to 1 (true).
+Apart direct call by API, this command is also invoked when you invoke console 'searchd' with '--status' param. In that case daemon will parse the config, then locate appropriate `listen` directive, and send this very command to the listening poing with `global_status` set to 1 (true).
 
 ##### SEARCHD_COMMAND_STATUS response payload version 1.1
 Response status command contains table of strings in following structure:
